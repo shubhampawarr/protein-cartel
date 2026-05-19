@@ -5,9 +5,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Apex Nutrition — Fuel Your Fitness",
+  title: "Protein Cartel — Performance Nutrition",
   description:
-    "Premium protein supplements engineered for athletes. Protein bars, shakes, and snacks with zero compromise.",
+    "Protein Cartel delivers high-performance protein bars, shakes, and snacks for serious training and everyday discipline.",
 };
 
 export default function RootLayout({
@@ -17,7 +17,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-[#0a0a0a] text-[#f4f4f0]">
+      <body className="min-h-screen bg-black text-white">
         <CartProvider>
           <Navbar />
           <main>{children}</main>

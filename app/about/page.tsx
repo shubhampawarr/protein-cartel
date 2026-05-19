@@ -1,109 +1,142 @@
+import Link from "next/link";
+
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white px-6 py-20">
-      <div className="max-w-6xl mx-auto">
-        
-        {/* Heading */}
-        <div className="max-w-3xl mb-20">
-          <p className="text-[#c8f135] uppercase tracking-[0.25em] text-sm font-semibold mb-4">
-            About Apex Nutrition
+    <main className="min-h-screen bg-black text-white">
+      <section className="px-5 md:px-12 py-16 md:py-24 border-b border-white/10">
+        <div className="max-w-7xl mx-auto">
+          <p className="text-white/50 uppercase tracking-[0.25em] text-xs font-semibold mb-5">
+            About Protein Cartel
           </p>
 
-          <h1 className="text-5xl md:text-7xl font-black leading-tight mb-6">
-            Built for performance. Designed for consistency.
+          <h1 className="max-w-5xl text-5xl md:text-8xl font-black uppercase tracking-[-0.06em] leading-[0.9] mb-8">
+            Clean meals for people who train with intent.
           </h1>
 
-          <p className="text-gray-400 text-lg leading-relaxed">
-            Apex Nutrition was created for athletes, creators, and high-performers
-            who demand better nutrition without compromising on quality, taste,
-            or results.
+          <p className="max-w-3xl text-white/50 text-lg md:text-xl leading-relaxed">
+            Protein Cartel is a Mumbai-based high-protein meal brand built around
+            simple food, clean ingredients, and disciplined eating. We make rice bowls,
+            protein salads, and extra protein add-ons for people who want better daily fuel.
           </p>
         </div>
+      </section>
 
-        {/* Story Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-24">
-          
-          <div className="bg-[#111] border border-[#252525] rounded-3xl p-8">
-            <h2 className="text-3xl font-bold mb-5">
-              Our Mission
+      <section className="px-5 md:px-12 py-12 md:py-16">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="bg-[#0b0b0b] border border-white/10 rounded-3xl p-8">
+            <p className="text-white/30 text-4xl font-black mb-8">01</p>
+
+            <h2 className="text-2xl font-black uppercase tracking-[-0.03em] mb-4">
+              Built for routine
             </h2>
 
-            <p className="text-gray-400 leading-relaxed">
-              We aim to make premium fitness nutrition simple, accessible,
-              and effective for everyone — from beginners starting their
-              fitness journey to experienced athletes pushing their limits.
+            <p className="text-white/45 leading-relaxed">
+              We focus on meals that fit into real schedules: workdays, gym routines,
+              late evenings, and everyday clean eating.
             </p>
           </div>
 
-          <div className="bg-[#111] border border-[#252525] rounded-3xl p-8">
-            <h2 className="text-3xl font-bold mb-5">
-              Why Choose Apex
+          <div className="bg-[#0b0b0b] border border-white/10 rounded-3xl p-8">
+            <p className="text-white/30 text-4xl font-black mb-8">02</p>
+
+            <h2 className="text-2xl font-black uppercase tracking-[-0.03em] mb-4">
+              Real ingredients
             </h2>
 
-            <p className="text-gray-400 leading-relaxed">
-              Every product is designed with high-quality ingredients,
-              performance-focused nutrition, and modern lifestyles in mind.
-              No unnecessary fillers. No compromise.
+            <p className="text-white/45 leading-relaxed">
+              Chicken, paneer, soya, chickpeas, rice, vegetables, Greek yogurt,
+              olive oil, herbs, and seeds. No unnecessary complexity.
+            </p>
+          </div>
+
+          <div className="bg-[#0b0b0b] border border-white/10 rounded-3xl p-8">
+            <p className="text-white/30 text-4xl font-black mb-8">03</p>
+
+            <h2 className="text-2xl font-black uppercase tracking-[-0.03em] mb-4">
+              Protein first
+            </h2>
+
+            <p className="text-white/45 leading-relaxed">
+              Every bowl, salad, and add-on is designed to make protein intake easier,
+              cleaner, and more consistent.
             </p>
           </div>
         </div>
+      </section>
 
-        {/* Features */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
-          
-          <div className="bg-[#111] border border-[#252525] rounded-3xl p-8">
-            <h3 className="text-2xl font-bold mb-4">
-              Premium Ingredients
-            </h3>
-
-            <p className="text-gray-400 leading-relaxed">
-              Carefully selected ingredients to support strength,
-              recovery, endurance, and daily wellness.
+      <section className="px-5 md:px-12 py-12 md:py-16 border-y border-white/10 bg-[#050505]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-10 items-start">
+          <div>
+            <p className="text-white/40 uppercase tracking-[0.22em] text-xs font-semibold mb-4">
+              What we serve
             </p>
+
+            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-[-0.05em] leading-[0.95]">
+              Meals without the noise.
+            </h2>
           </div>
 
-          <div className="bg-[#111] border border-[#252525] rounded-3xl p-8">
-            <h3 className="text-2xl font-bold mb-4">
-              Athlete Focused
-            </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="bg-black border border-white/10 rounded-3xl p-6">
+              <h3 className="text-xl font-black mb-3">Rice Bowls</h3>
+              <p className="text-white/45 leading-relaxed">
+                Clean chicken and paneer rice bowls made with basmati rice, salad,
+                Greek yogurt, and signature herbs.
+              </p>
+            </div>
 
-            <p className="text-gray-400 leading-relaxed">
-              Built for gym performance, active lifestyles,
-              and long-term consistency.
-            </p>
-          </div>
+            <div className="bg-black border border-white/10 rounded-3xl p-6">
+              <h3 className="text-xl font-black mb-3">Protein Salads</h3>
+              <p className="text-white/45 leading-relaxed">
+                Fresh protein salads with paneer, soya, chicken, chickpeas, black chana,
+                vegetables, seeds, and Greek yogurt.
+              </p>
+            </div>
 
-          <div className="bg-[#111] border border-[#252525] rounded-3xl p-8">
-            <h3 className="text-2xl font-bold mb-4">
-              Trusted Quality
-            </h3>
+            <div className="bg-black border border-white/10 rounded-3xl p-6">
+              <h3 className="text-xl font-black mb-3">Add-ons</h3>
+              <p className="text-white/45 leading-relaxed">
+                Extra chicken and paneer add-ons for people who want to increase
+                protein without changing the whole meal.
+              </p>
+            </div>
 
-            <p className="text-gray-400 leading-relaxed">
-              Products engineered with attention to quality,
-              taste, and nutritional balance.
-            </p>
+            <div className="bg-black border border-white/10 rounded-3xl p-6">
+              <h3 className="text-xl font-black mb-3">Daily Fuel</h3>
+              <p className="text-white/45 leading-relaxed">
+                Meals designed for people who want clean food without spending
+                hours planning, prepping, and calculating.
+              </p>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* CTA */}
-        <div className="bg-[#111] border border-[#252525] rounded-3xl p-10 text-center">
-          <h2 className="text-4xl font-black mb-5">
-            Ready to fuel your performance?
-          </h2>
+      <section className="px-5 md:px-12 py-16">
+        <div className="max-w-7xl mx-auto bg-white text-black rounded-3xl p-8 md:p-12 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+          <div>
+            <p className="text-black/45 uppercase tracking-[0.22em] text-xs font-semibold mb-4">
+              Ready to order?
+            </p>
 
-          <p className="text-gray-400 max-w-2xl mx-auto mb-8">
-            Explore our range of premium supplements, protein snacks,
-            and performance-focused nutrition products.
-          </p>
+            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-[-0.05em] leading-[0.95]">
+              Build your clean stack.
+            </h2>
 
-          <a
+            <p className="text-black/55 mt-5 max-w-2xl leading-relaxed">
+              Explore rice bowls, protein salads, and add-ons made for consistent,
+              high-protein eating.
+            </p>
+          </div>
+
+          <Link
             href="/products"
-            className="inline-flex bg-[#c8f135] text-black px-8 py-4 rounded-2xl font-bold hover:bg-[#a8cc1a] transition"
+            className="w-fit bg-black text-white px-8 py-4 rounded-2xl font-black hover:bg-neutral-800 transition uppercase tracking-[0.08em]"
           >
-            Explore Products
-          </a>
+            Explore Menu
+          </Link>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

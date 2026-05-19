@@ -5,33 +5,29 @@ type Testimonial = {
   name: string;
   role: string;
   initials: string;
-  avatarClass: string;
 };
 
 const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      "Switched to Apex six months ago and my recovery time dropped dramatically. The whey protein mixes perfectly and the flavor is genuinely good.",
+      "The chicken rice bowl is exactly what I need after training. Clean, filling, and easy to fit into my routine.",
     name: "Rahul K.",
-    role: "Competitive Cyclist · Mumbai",
+    role: "Gym Regular · Mumbai",
     initials: "RK",
-    avatarClass: "bg-[rgba(200,241,53,0.15)] text-[#c8f135]",
   },
   {
     quote:
-      "I've tried every major protein brand out there. Apex's bars are the only ones that don't taste like cardboard and actually deliver macros that matter.",
+      "The protein salads feel fresh but still satisfying. It is a proper meal, not just leaves in a box.",
     name: "Shreya A.",
     role: "CrossFit Athlete · Bangalore",
     initials: "SA",
-    avatarClass: "bg-[rgba(255,255,255,0.08)] text-[#f4f4f0]",
   },
   {
     quote:
-      "As a coach I recommend Apex to all my clients. Clean ingredients, transparent labeling, and results you can actually measure in the gym.",
+      "I like that the menu is simple. Chicken, paneer, soya, rice, salad — clean meals that make sense.",
     name: "Vikram P.",
-    role: "Strength & Conditioning Coach · Delhi",
+    role: "Strength Coach · Delhi",
     initials: "VP",
-    avatarClass: "bg-[rgba(200,241,53,0.08)] text-[#a8cc1a]",
   },
 ];
 
@@ -39,7 +35,7 @@ function Stars() {
   return (
     <div className="flex gap-[3px] mb-5">
       {Array.from({ length: 5 }).map((_, i) => (
-        <span key={i} className="text-[#c8f135] text-[14px]">★</span>
+        <span key={i} className="text-white text-[14px]">★</span>
       ))}
     </div>
   );
@@ -47,62 +43,44 @@ function Stars() {
 
 export default function Testimonials() {
   return (
-    <section className="px-5 md:px-12 py-24 bg-[#111111]">
-      
-      {/* Header */}
+    <section className="px-5 md:px-12 py-24 bg-[#0b0b0b]">
       <div className="mb-14">
-        <p className="flex items-center gap-[10px] text-[12px] font-medium tracking-[0.18em]
-                      uppercase text-[#c8f135] mb-[14px]
-                      before:content-[''] before:block before:w-[22px] before:h-[2px] before:bg-[#c8f135]">
-          What athletes say
+        <p className="flex items-center gap-[10px] text-[12px] font-medium tracking-[0.18em] uppercase text-white/55 mb-[14px] before:content-[''] before:block before:w-[22px] before:h-[2px] before:bg-white">
+          What customers say
         </p>
 
-        <h2 className="font-display font-black text-[clamp(38px,5vw,62px)] uppercase
-                       leading-[0.95] tracking-[-0.01em] text-[#f4f4f0]">
-          Built on<br />
-          <em className="not-italic text-[#c8f135]">Real Results</em>
+        <h2 className="font-black text-[clamp(38px,5vw,62px)] uppercase leading-[0.95] tracking-[-0.03em] text-white">
+          Built for
+          <br />
+          <span className="text-white/40">Daily Fuel</span>
         </h2>
       </div>
 
-      {/* Grid */}
       <div className="grid md:grid-cols-3 grid-cols-1 gap-6">
-        {TESTIMONIALS.map(({ quote, name, role, initials, avatarClass }) => (
+        {TESTIMONIALS.map(({ quote, name, role, initials }) => (
           <div
             key={name}
-            className="bg-[#0a0a0a] p-8 md:p-10 border border-[#252525]
-                       hover:bg-[#0f0f0f] hover:-translate-y-1
-                       transition-all duration-300"
+            className="bg-black p-8 md:p-10 border border-white/10 hover:bg-white/[0.04] hover:-translate-y-1 transition-all duration-300"
           >
-            {/* Quote mark */}
-            <div className="font-display font-black text-[60px] md:text-[80px]
-                            text-[#c8f135] leading-[0.6] mb-5">
+            <div className="font-black text-[60px] md:text-[80px] text-white/25 leading-[0.6] mb-5">
               "
             </div>
 
-            {/* Quote */}
-            <p className="text-[15px] md:text-[16px] font-light leading-[1.7]
-                          text-[#f4f4f0] mb-8 max-w-[420px]">
+            <p className="text-[15px] md:text-[16px] font-light leading-[1.7] text-white/80 mb-8 max-w-[420px]">
               {quote}
             </p>
 
-            {/* Stars */}
             <Stars />
 
-            {/* User */}
-            <div className="flex items-center gap-[14px] border-t border-[#252525] pt-5">
-              
-              <div
-                className={`w-[42px] h-[42px] rounded-full flex items-center justify-center
-                             font-display font-bold text-[15px] uppercase flex-shrink-0 ${avatarClass}`}
-              >
+            <div className="flex items-center gap-[14px] border-t border-white/10 pt-5">
+              <div className="w-[42px] h-[42px] rounded-full flex items-center justify-center font-bold text-[15px] uppercase flex-shrink-0 bg-white text-black">
                 {initials}
               </div>
 
               <div>
-                <p className="font-semibold text-[14px] text-[#f4f4f0]">{name}</p>
-                <p className="text-[12px] text-[#888880]">{role}</p>
+                <p className="font-semibold text-[14px] text-white">{name}</p>
+                <p className="text-[12px] text-white/45">{role}</p>
               </div>
-
             </div>
           </div>
         ))}

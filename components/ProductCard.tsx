@@ -34,63 +34,75 @@ const ProductCard: React.FC<ProductCardProps> = ({
   }).format(price);
 
   return (
-    <div className="group bg-[#111] rounded-xl overflow-hidden border border-[#252525] hover:border-[#3a3a3a] transition-all duration-300">
+    <div className="group bg-[#0b0b0b] rounded-3xl overflow-hidden border border-white/10 hover:border-white/30 transition-all duration-300">
       <Link
         href={`/product/${id}`}
-        className="block relative w-full h-44 bg-white overflow-hidden"
+        className="block relative w-full h-64 bg-white/5 overflow-hidden"
       >
         <Image
           src={image}
           alt={name}
           fill
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className="object-cover group-hover:scale-105 transition-transform duration-300"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover group-hover:scale-105 transition-all duration-500"
         />
 
+        <div className="absolute left-4 top-4 rounded-full bg-black/70 border border-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur">
+          Protein Meal
+        </div>
+
         {isOutOfStock && (
-          <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-            <span className="bg-red-500 text-white text-xs font-bold px-3 py-2 rounded-full">
-              Out of Stock
+          <div className="absolute inset-0 bg-black/75 flex items-center justify-center">
+            <span className="bg-white text-black text-xs font-black px-4 py-2 rounded-full uppercase tracking-[0.12em]">
+              Sold Out
             </span>
           </div>
         )}
       </Link>
 
-      <div className="p-3 flex flex-col gap-2">
-        <Link href={`/product/${id}`}>
-          <h3 className="text-sm md:text-base font-semibold text-[#f4f4f0] line-clamp-2 hover:text-[#c8f135] transition-colors min-h-[42px]">
-            {name}
-          </h3>
-        </Link>
+      <div className="p-5 flex flex-col gap-3">
+        <div>
+          <Link href={`/product/${id}`}>
+            <h3 className="text-xl font-black uppercase leading-tight tracking-[-0.03em] text-white hover:text-white/70 transition-colors min-h-[52px]">
+              {name}
+            </h3>
+          </Link>
 
-        <p className="text-base md:text-lg font-bold text-white">
-          {formattedPrice}
-        </p>
+          <p className="mt-2 text-xs uppercase tracking-[0.18em] text-white/35">
+            Clean fuel · High protein
+          </p>
+        </div>
 
-        <p
-          className={`text-xs font-semibold ${
-            isOutOfStock ? 'text-red-400' : 'text-gray-400'
-          }`}
-        >
-          {isOutOfStock ? 'Out of stock' : `${stock} in stock`}
-        </p>
+        <div className="flex items-center justify-between border-t border-white/10 pt-4">
+          <p className="text-2xl font-black text-white">
+            {formattedPrice}
+          </p>
+
+          <p
+            className={`text-xs font-semibold uppercase tracking-[0.12em] ${
+              isOutOfStock ? 'text-white/30' : 'text-white/45'
+            }`}
+          >
+            {isOutOfStock ? 'Sold out' : `${stock} left`}
+          </p>
+        </div>
 
         {isOutOfStock ? (
           <button
             disabled
-            className="mt-1 w-full bg-gray-700 text-gray-300 py-2 rounded-lg text-sm font-bold cursor-not-allowed"
+            className="mt-1 w-full bg-white/10 text-white/35 py-3 rounded-2xl text-sm font-black cursor-not-allowed uppercase tracking-[0.08em]"
           >
-            Out of Stock
+            Sold Out
           </button>
         ) : quantity === 0 ? (
           <button
             onClick={() => addToCart({ id, name, price, image, stock })}
-            className="mt-1 w-full bg-[#c8f135] text-black py-2 rounded-lg text-sm font-bold hover:bg-[#a8cc1a] transition active:scale-95"
+            className="mt-1 w-full bg-white text-black py-3 rounded-2xl text-sm font-black hover:bg-neutral-200 transition active:scale-95 uppercase tracking-[0.08em]"
           >
-            Add to Cart
+            Add Meal
           </button>
         ) : (
-          <div className="mt-1 flex items-center justify-between bg-[#1a1a1a] border border-[#252525] rounded-lg px-3 py-1.5">
+          <div className="mt-1 flex items-center justify-between bg-black border border-white/10 rounded-2xl px-4 py-2">
             <button
               onClick={() => {
                 if (quantity === 1) {
@@ -99,12 +111,12 @@ const ProductCard: React.FC<ProductCardProps> = ({
                   updateQuantity(id, quantity - 1);
                 }
               }}
-              className="text-xl hover:text-[#c8f135] transition"
+              className="text-2xl hover:text-white/60 transition"
             >
               -
             </button>
 
-            <span className="font-bold text-base">
+            <span className="font-black text-base">
               {quantity}
             </span>
 
@@ -114,10 +126,10 @@ const ProductCard: React.FC<ProductCardProps> = ({
                 updateQuantity(id, quantity + 1);
               }}
               disabled={hasReachedStockLimit}
-              className={`text-xl transition ${
+              className={`text-2xl transition ${
                 hasReachedStockLimit
-                  ? 'text-gray-600 cursor-not-allowed'
-                  : 'hover:text-[#c8f135]'
+                  ? 'text-white/20 cursor-not-allowed'
+                  : 'hover:text-white/60'
               }`}
             >
               +
@@ -126,8 +138,8 @@ const ProductCard: React.FC<ProductCardProps> = ({
         )}
 
         {quantity > 0 && hasReachedStockLimit && (
-          <p className="text-xs text-yellow-400">
-            Max stock reached
+          <p className="text-xs text-white/35">
+            Max available quantity reached
           </p>
         )}
       </div>

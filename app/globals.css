@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --lime: #c8f135;
-  --lime-dim: #a8cc1a;
+  --black: #000000;
+  --off-black: #0a0a0a;
   --surface: #111111;
-  --surface2: #1a1a1a;
-  --muted: #888880;
-  --border: #252525;
+  --surface2: #181818;
+  --white: #ffffff;
+  --muted: #a3a3a3;
+  --border: #2a2a2a;
 }
 
 *, *::before, *::after {
@@ -18,8 +19,8 @@ html {
 }
 
 body {
-  background: #0a0a0a;
-  color: #f4f4f0;
+  background: #000000;
+  color: #ffffff;
   font-family: Arial, Helvetica, sans-serif;
 }
 

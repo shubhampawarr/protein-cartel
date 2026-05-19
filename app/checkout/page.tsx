@@ -27,7 +27,7 @@ export default function CheckoutPage() {
   const router = useRouter();
 
   const [isProcessing, setIsProcessing] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState("online");
+  const [paymentMethod, setPaymentMethod] = useState("cod");
   const [error, setError] = useState("");
 
   const [formData, setFormData] = useState<CheckoutForm>({
@@ -49,44 +49,64 @@ export default function CheckoutPage() {
   const total = subtotal + shipping;
 
   const handleInputChange = (field: keyof CheckoutForm, value: string) => {
+    const numericOnlyFields: (keyof CheckoutForm)[] = ["phone", "pincode"];
+
+    const cleanedValue = numericOnlyFields.includes(field)
+      ? value.replace(/\D/g, "")
+      : value;
+
     setFormData((prev) => ({
       ...prev,
-      [field]: value,
+      [field]: cleanedValue,
     }));
 
     if (error) setError("");
   };
 
+  const showValidationError = (message: string) => {
+    setError(message);
+    window.alert(message);
+  };
+
   const validateForm = () => {
-    const requiredFields: (keyof CheckoutForm)[] = [
-      "firstName",
-      "lastName",
-      "email",
-      "phone",
-      "address",
-      "city",
-      "pincode",
+    const requiredFields: {
+      key: keyof CheckoutForm;
+      label: string;
+    }[] = [
+      { key: "firstName", label: "First name" },
+      { key: "lastName", label: "Last name" },
+      { key: "email", label: "Email address" },
+      { key: "phone", label: "Phone number" },
+      { key: "address", label: "Full address" },
+      { key: "city", label: "City" },
+      { key: "pincode", label: "Pincode" },
     ];
 
-    for (const field of requiredFields) {
-      if (!formData[field].trim()) {
-        setError("Please fill in all delivery details before placing your order.");
-        return false;
-      }
-    }
+    const missingField = requiredFields.find(
+      (field) => !formData[field.key].trim()
+    );
 
-    if (!formData.email.includes("@")) {
-      setError("Please enter a valid email address.");
+    if (missingField) {
+      showValidationError(`${missingField.label} is required.`);
       return false;
     }
 
-    if (formData.phone.trim().length < 10) {
-      setError("Please enter a valid phone number.");
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    if (!emailRegex.test(formData.email.trim())) {
+      showValidationError("Please enter a valid email like name@domain.com.");
       return false;
     }
 
-    if (formData.pincode.trim().length < 6) {
-      setError("Please enter a valid pincode.");
+    const phoneRegex = /^[6-9]\d{9}$/;
+
+    if (!phoneRegex.test(formData.phone.trim())) {
+      showValidationError("Please enter a valid 10-digit Indian phone number.");
+      return false;
+    }
+
+    if (formData.pincode.trim().length !== 6) {
+      showValidationError("Please enter a valid 6-digit pincode.");
       return false;
     }
 
@@ -99,7 +119,7 @@ export default function CheckoutPage() {
       setError("");
 
       const localOrder = {
-        orderId: `APEX-${Date.now()}`,
+        orderId: `PC-${Date.now()}`,
         customer: {
           name: `${formData.firstName} ${formData.lastName}`,
           email: formData.email,
@@ -193,8 +213,8 @@ export default function CheckoutPage() {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: order.amount,
         currency: order.currency,
-        name: "Apex Nutrition",
-        description: "Protein Store Order",
+        name: "Protein Cartel",
+        description: "Protein Cartel Order",
         order_id: order.id,
 
         handler: async function () {
@@ -208,7 +228,7 @@ export default function CheckoutPage() {
         },
 
         theme: {
-          color: "#c8f135",
+          color: "#000000",
         },
       };
 
@@ -224,17 +244,25 @@ export default function CheckoutPage() {
 
   if (cart.length === 0) {
     return (
-      <main className="min-h-screen bg-[#0a0a0a] text-white px-6 py-20">
-        <div className="max-w-3xl mx-auto text-center bg-[#111] border border-[#252525] rounded-3xl p-10">
-          <h1 className="text-4xl font-black mb-4">Your cart is empty</h1>
+      <main className="min-h-screen bg-black text-white px-5 py-20">
+        <div className="max-w-3xl mx-auto text-center bg-[#0b0b0b] border border-white/10 rounded-3xl p-8 md:p-12">
+          <p className="text-white/45 uppercase tracking-[0.24em] text-xs font-semibold mb-4">
+            Checkout
+          </p>
 
-          <p className="text-gray-400 mb-8">Add products before checkout.</p>
+          <h1 className="text-4xl md:text-6xl font-black uppercase tracking-[-0.04em] mb-5">
+            Your cart is empty
+          </h1>
+
+          <p className="text-white/45 mb-8">
+            Add meals before checkout.
+          </p>
 
           <Link
             href="/products"
-            className="inline-flex bg-[#c8f135] text-black px-8 py-4 rounded-2xl font-bold hover:bg-[#a8cc1a] transition"
+            className="inline-flex bg-white text-black px-8 py-4 rounded-2xl font-bold hover:bg-neutral-200 transition"
           >
-            Shop Products
+            Explore Menu
           </Link>
         </div>
       </main>
@@ -245,25 +273,50 @@ export default function CheckoutPage() {
     <>
       <Script src="https://checkout.razorpay.com/v1/checkout.js" />
 
-      <main className="min-h-screen bg-[#0a0a0a] text-white px-5 py-12">
-        <section className="max-w-7xl mx-auto">
-          <div className="mb-10">
-            <p className="text-[#c8f135] uppercase tracking-[0.22em] text-xs font-semibold mb-3">
+      <main className="min-h-screen bg-black text-white">
+        <section className="px-5 md:px-12 py-12 md:py-16 border-b border-white/10">
+          <div className="max-w-7xl mx-auto">
+            <p className="text-white/50 uppercase tracking-[0.25em] text-xs font-semibold mb-4">
               Checkout
             </p>
 
-            <h1 className="text-4xl md:text-6xl font-black">
-              Complete your order
-            </h1>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8">
-            <form className="bg-[#111] border border-[#252525] rounded-3xl p-6 md:p-8 space-y-6">
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
               <div>
-                <h2 className="text-2xl font-black mb-5">Delivery Details</h2>
+                <h1 className="text-5xl md:text-7xl font-black uppercase tracking-[-0.05em] leading-[0.9]">
+                  Complete
+                  <br />
+                  Your Order
+                </h1>
+
+                <p className="mt-5 max-w-2xl text-white/45 leading-relaxed">
+                  Enter your delivery details and confirm your Protein Cartel meal order.
+                </p>
+              </div>
+
+              <Link
+                href="/cart"
+                className="w-fit border border-white/10 px-6 py-3 rounded-2xl text-sm font-bold uppercase tracking-[0.12em] text-white/70 hover:text-white hover:border-white/40 transition"
+              >
+                Back to Cart
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="px-5 md:px-12 py-10 md:py-14">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_390px] gap-8">
+            <form className="bg-[#0b0b0b] border border-white/10 rounded-3xl p-6 md:p-8 space-y-8">
+              <div>
+                <p className="text-xs uppercase tracking-[0.22em] text-white/35 mb-3">
+                  Step 01
+                </p>
+
+                <h2 className="text-3xl font-black uppercase tracking-[-0.03em] mb-6">
+                  Delivery Details
+                </h2>
 
                 {error && (
-                  <div className="mb-5 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+                  <div className="mb-6 rounded-2xl border border-white/20 bg-white/10 px-4 py-4 text-sm text-white">
                     {error}
                   </div>
                 )}
@@ -272,80 +325,71 @@ export default function CheckoutPage() {
                   <input
                     value={formData.firstName}
                     onChange={(e) => handleInputChange("firstName", e.target.value)}
-                    className="bg-[#0a0a0a] border border-[#252525] rounded-xl px-4 py-3 outline-none focus:border-[#c8f135]"
+                    className="bg-black border border-white/10 rounded-2xl px-4 py-4 outline-none focus:border-white/60 transition"
                     placeholder="First name"
                   />
 
                   <input
                     value={formData.lastName}
                     onChange={(e) => handleInputChange("lastName", e.target.value)}
-                    className="bg-[#0a0a0a] border border-[#252525] rounded-xl px-4 py-3 outline-none focus:border-[#c8f135]"
+                    className="bg-black border border-white/10 rounded-2xl px-4 py-4 outline-none focus:border-white/60 transition"
                     placeholder="Last name"
                   />
 
                   <input
                     value={formData.email}
                     onChange={(e) => handleInputChange("email", e.target.value)}
-                    className="md:col-span-2 bg-[#0a0a0a] border border-[#252525] rounded-xl px-4 py-3 outline-none focus:border-[#c8f135]"
+                    className="md:col-span-2 bg-black border border-white/10 rounded-2xl px-4 py-4 outline-none focus:border-white/60 transition"
                     placeholder="Email address"
                   />
 
                   <input
                     value={formData.phone}
                     onChange={(e) => handleInputChange("phone", e.target.value)}
-                    className="md:col-span-2 bg-[#0a0a0a] border border-[#252525] rounded-xl px-4 py-3 outline-none focus:border-[#c8f135]"
-                    placeholder="Phone number"
+                    maxLength={10}
+                    className="md:col-span-2 bg-black border border-white/10 rounded-2xl px-4 py-4 outline-none focus:border-white/60 transition"
+                    placeholder="10-digit phone number"
                   />
 
                   <input
                     value={formData.address}
                     onChange={(e) => handleInputChange("address", e.target.value)}
-                    className="md:col-span-2 bg-[#0a0a0a] border border-[#252525] rounded-xl px-4 py-3 outline-none focus:border-[#c8f135]"
-                    placeholder="Full address"
+                    className="md:col-span-2 bg-black border border-white/10 rounded-2xl px-4 py-4 outline-none focus:border-white/60 transition"
+                    placeholder="Full delivery address"
                   />
 
                   <input
                     value={formData.city}
                     onChange={(e) => handleInputChange("city", e.target.value)}
-                    className="bg-[#0a0a0a] border border-[#252525] rounded-xl px-4 py-3 outline-none focus:border-[#c8f135]"
+                    className="bg-black border border-white/10 rounded-2xl px-4 py-4 outline-none focus:border-white/60 transition"
                     placeholder="City"
                   />
 
                   <input
                     value={formData.pincode}
                     onChange={(e) => handleInputChange("pincode", e.target.value)}
-                    className="bg-[#0a0a0a] border border-[#252525] rounded-xl px-4 py-3 outline-none focus:border-[#c8f135]"
+                    maxLength={6}
+                    className="bg-black border border-white/10 rounded-2xl px-4 py-4 outline-none focus:border-white/60 transition"
                     placeholder="Pincode"
                   />
                 </div>
               </div>
 
               <div>
-                <h2 className="text-2xl font-black mb-5">Payment Method</h2>
+                <p className="text-xs uppercase tracking-[0.22em] text-white/35 mb-3">
+                  Step 02
+                </p>
+
+                <h2 className="text-3xl font-black uppercase tracking-[-0.03em] mb-6">
+                  Payment Method
+                </h2>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <label
-                    className={`rounded-xl p-4 bg-[#0a0a0a] cursor-pointer border transition ${
-                      paymentMethod === "online"
-                        ? "border-[#c8f135]"
-                        : "border-[#252525]"
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="payment"
-                      checked={paymentMethod === "online"}
-                      onChange={() => setPaymentMethod("online")}
-                      className="mr-3"
-                    />
-                    Online Payment
-                  </label>
-
-                  <label
-                    className={`rounded-xl p-4 bg-[#0a0a0a] cursor-pointer border transition ${
+                    className={`rounded-2xl p-5 bg-black cursor-pointer border transition ${
                       paymentMethod === "cod"
-                        ? "border-[#c8f135]"
-                        : "border-[#252525]"
+                        ? "border-white"
+                        : "border-white/10 hover:border-white/30"
                     }`}
                   >
                     <input
@@ -355,7 +399,30 @@ export default function CheckoutPage() {
                       onChange={() => setPaymentMethod("cod")}
                       className="mr-3"
                     />
-                    Cash on Delivery
+                    <span className="font-bold">Cash on Delivery</span>
+                    <p className="text-sm text-white/40 mt-2">
+                      Pay when your meal order arrives.
+                    </p>
+                  </label>
+
+                  <label
+                    className={`rounded-2xl p-5 bg-black cursor-pointer border transition ${
+                      paymentMethod === "online"
+                        ? "border-white"
+                        : "border-white/10 hover:border-white/30"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="payment"
+                      checked={paymentMethod === "online"}
+                      onChange={() => setPaymentMethod("online")}
+                      className="mr-3"
+                    />
+                    <span className="font-bold">Online Payment</span>
+                    <p className="text-sm text-white/40 mt-2">
+                      Razorpay integration will process online payments.
+                    </p>
                   </label>
                 </div>
               </div>
@@ -364,7 +431,7 @@ export default function CheckoutPage() {
                 type="button"
                 onClick={handlePayment}
                 disabled={isProcessing}
-                className="w-full bg-[#c8f135] text-black py-4 rounded-2xl font-black hover:bg-[#a8cc1a] transition disabled:opacity-60"
+                className="w-full bg-white text-black py-4 rounded-2xl font-black hover:bg-neutral-200 transition disabled:opacity-60 uppercase tracking-[0.08em]"
               >
                 {isProcessing
                   ? "Processing Order..."
@@ -372,22 +439,30 @@ export default function CheckoutPage() {
               </button>
             </form>
 
-            <aside className="bg-[#111] border border-[#252525] rounded-3xl p-6 h-fit sticky top-24">
-              <h2 className="text-2xl font-black mb-6">Order Summary</h2>
+            <aside className="bg-[#0b0b0b] border border-white/10 rounded-3xl p-6 h-fit sticky top-24">
+              <p className="text-xs uppercase tracking-[0.2em] text-white/35 mb-3">
+                Order Summary
+              </p>
+
+              <h2 className="text-3xl font-black uppercase tracking-[-0.03em] mb-6">
+                Your Meals
+              </h2>
 
               <div className="space-y-4 mb-6">
                 {cart.map((item) => (
                   <div key={item.id} className="flex justify-between gap-4 text-sm">
-                    <span className="text-gray-300">
+                    <span className="text-white/60">
                       {item.name} × {item.quantity}
                     </span>
 
-                    <span>₹{(item.price * item.quantity).toFixed(2)}</span>
+                    <span className="font-bold">
+                      ₹{(item.price * item.quantity).toFixed(2)}
+                    </span>
                   </div>
                 ))}
               </div>
 
-              <div className="border-t border-[#252525] pt-4 space-y-4 text-gray-300">
+              <div className="border-t border-white/10 pt-5 space-y-4 text-white/60">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
                   <span>₹{subtotal.toFixed(2)}</span>
@@ -398,10 +473,16 @@ export default function CheckoutPage() {
                   <span>₹{shipping.toFixed(2)}</span>
                 </div>
 
-                <div className="border-t border-[#252525] pt-4 flex justify-between text-white text-xl font-bold">
+                <div className="border-t border-white/10 pt-5 flex justify-between text-white text-2xl font-black">
                   <span>Total</span>
                   <span>₹{total.toFixed(2)}</span>
                 </div>
+              </div>
+
+              <div className="mt-6 rounded-2xl border border-white/10 bg-black p-4">
+                <p className="text-sm text-white/45 leading-relaxed">
+                  Orders are prepared fresh and confirmed after checkout.
+                </p>
               </div>
             </aside>
           </div>

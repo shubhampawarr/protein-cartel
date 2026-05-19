@@ -18,7 +18,7 @@ export default function Navbar() {
 
   const links = [
     { label: 'Home', href: '/' },
-    { label: 'Products', href: '/products' },
+    { label: 'Menu', href: '/products' },
     { label: 'About', href: '/about' },
     {
       label: `Cart${cartCount > 0 ? ` (${cartCount})` : ''}`,
@@ -27,19 +27,21 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#252525] bg-[#0a0a0a]/90 backdrop-blur">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        
-        {/* Logo */}
+    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/90 backdrop-blur">
+      <div className="max-w-7xl mx-auto px-5 md:px-6 py-4 flex items-center justify-between">
         <Link
           href="/"
-          className="text-2xl md:text-3xl font-black tracking-wide text-white"
+          className="leading-none"
           onClick={() => setMenuOpen(false)}
         >
-          Apex Nutrition
+          <div className="text-xl md:text-3xl font-black tracking-[0.12em] uppercase text-white">
+            Protein Cartel
+          </div>
+          <div className="hidden sm:block text-[10px] md:text-[11px] uppercase tracking-[0.28em] text-white/35 mt-1">
+            High Protein Meals
+          </div>
         </Link>
 
-        {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-10 text-sm uppercase tracking-[0.2em]">
           {links.map((link) => {
             const isActive =
@@ -53,8 +55,8 @@ export default function Navbar() {
                 href={link.href}
                 className={`transition ${
                   isActive
-                    ? 'text-[#c8f135]'
-                    : 'text-[#888] hover:text-white'
+                    ? 'text-white'
+                    : 'text-white/45 hover:text-white'
                 }`}
               >
                 {link.label}
@@ -63,17 +65,15 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Desktop CTA */}
         <div className="hidden md:block">
           <Link
             href="/products"
-            className="bg-[#c8f135] text-black px-5 py-2.5 rounded-xl font-semibold hover:bg-[#a8cc1a] transition"
+            className="bg-white text-black px-5 py-2.5 rounded-xl font-bold hover:bg-neutral-200 transition"
           >
-            View Products
+            Explore Menu
           </Link>
         </div>
 
-        {/* Mobile Menu Button */}
         <button
           onClick={() => setMenuOpen((prev) => !prev)}
           className="md:hidden text-white text-3xl leading-none"
@@ -83,9 +83,8 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Menu */}
       {menuOpen && (
-        <div className="md:hidden border-t border-[#252525] bg-[#0a0a0a] px-6 py-5">
+        <div className="md:hidden border-t border-white/10 bg-black px-6 py-5">
           <nav className="flex flex-col gap-5 text-sm uppercase tracking-[0.2em]">
             {links.map((link) => {
               const isActive =
@@ -100,8 +99,8 @@ export default function Navbar() {
                   onClick={() => setMenuOpen(false)}
                   className={`transition ${
                     isActive
-                      ? 'text-[#c8f135]'
-                      : 'text-[#aaa] hover:text-white'
+                      ? 'text-white'
+                      : 'text-white/50 hover:text-white'
                   }`}
                 >
                   {link.label}
@@ -112,9 +111,9 @@ export default function Navbar() {
             <Link
               href="/products"
               onClick={() => setMenuOpen(false)}
-              className="bg-[#c8f135] text-black px-5 py-3 rounded-xl font-bold text-center hover:bg-[#a8cc1a] transition"
+              className="bg-white text-black px-5 py-3 rounded-xl font-bold text-center hover:bg-neutral-200 transition"
             >
-              View Products
+              Explore Menu
             </Link>
           </nav>
         </div>
