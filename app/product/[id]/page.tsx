@@ -54,7 +54,7 @@ export default function ProductDetailsPage() {
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
-          <div className="relative w-full h-[380px] md:h-[620px] bg-[#0b0b0b] rounded-3xl overflow-hidden border border-white/10">
+          <div className="relative w-full h-[360px] sm:h-[460px] md:h-[620px] bg-[#0b0b0b] rounded-3xl overflow-hidden border border-white/10">
             <Image
               src={product.image}
               alt={product.name}
@@ -82,25 +82,65 @@ export default function ProductDetailsPage() {
               {product.description}
             </p>
 
-            <div className="flex items-end justify-between gap-6 border-y border-white/10 py-6 mb-8">
-              <div>
-                <p className="text-xs uppercase tracking-[0.18em] text-white/35 mb-2">
-                  Price
-                </p>
+            <div className="border-y border-white/10 py-6 mb-8">
+              <div className="flex items-end justify-between gap-6 mb-6">
+                <div>
+                  <p className="text-xs uppercase tracking-[0.18em] text-white/35 mb-2">
+                    Price
+                  </p>
 
-                <p className="text-4xl font-black">
-                  {formattedPrice}
-                </p>
+                  <p className="text-4xl font-black">
+                    {formattedPrice}
+                  </p>
+                </div>
+
+                <div className="text-right">
+                  <p className="text-xs uppercase tracking-[0.18em] text-white/35 mb-2">
+                    Availability
+                  </p>
+
+                  <p className="text-sm font-bold uppercase tracking-[0.12em] text-white/60">
+                    {isOutOfStock ? "Sold Out" : `${product.stock} meals left`}
+                  </p>
+                </div>
               </div>
 
-              <div className="text-right">
-                <p className="text-xs uppercase tracking-[0.18em] text-white/35 mb-2">
-                  Availability
-                </p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="bg-[#0b0b0b] border border-white/10 rounded-2xl p-4">
+                  <p className="text-white/35 text-xs uppercase mb-1">
+                    Calories
+                  </p>
+                  <p className="text-xl font-black">
+                    {product.calories}
+                  </p>
+                </div>
 
-                <p className="text-sm font-bold uppercase tracking-[0.12em] text-white/60">
-                  {isOutOfStock ? "Sold Out" : `${product.stock} meals left`}
-                </p>
+                <div className="bg-[#0b0b0b] border border-white/10 rounded-2xl p-4">
+                  <p className="text-white/35 text-xs uppercase mb-1">
+                    Protein
+                  </p>
+                  <p className="text-xl font-black">
+                    {product.protein}g
+                  </p>
+                </div>
+
+                <div className="bg-[#0b0b0b] border border-white/10 rounded-2xl p-4">
+                  <p className="text-white/35 text-xs uppercase mb-1">
+                    Carbs
+                  </p>
+                  <p className="text-xl font-black">
+                    {product.carbs}g
+                  </p>
+                </div>
+
+                <div className="bg-[#0b0b0b] border border-white/10 rounded-2xl p-4">
+                  <p className="text-white/35 text-xs uppercase mb-1">
+                    Fats
+                  </p>
+                  <p className="text-xl font-black">
+                    {product.fats}g
+                  </p>
+                </div>
               </div>
             </div>
 

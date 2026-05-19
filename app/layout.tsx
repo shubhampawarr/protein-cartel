@@ -3,6 +3,7 @@ import "./globals.css";
 import { CartProvider } from "@/components/CartContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FloatingCart from '@/components/FloatingCart';
 
 export const metadata: Metadata = {
   title: "Protein Cartel — Performance Nutrition",
@@ -20,6 +21,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-black text-white">
         <CartProvider>
           <Navbar />
+          <FloatingCart />
           <main>{children}</main>
           <Footer />
         </CartProvider>

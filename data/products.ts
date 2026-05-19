@@ -7,7 +7,12 @@ export const products = [
     price: 169,
     stock: 20,
     image: "/products/signature-clean-chicken-rice-bowl.jpeg",
-    description: "120g lean chicken breast, extra virgin olive oil, Greek yogurt, Cartel herb blend, ghee-tossed basmati rice, garden salad, and Greek yogurt.",
+    calories: 520,
+    protein: 38,
+    carbs: 52,
+    fats: 16,
+    description:
+      "120g lean chicken breast, extra virgin olive oil, Greek yogurt, Cartel herb blend, ghee-tossed basmati rice, garden salad, and Greek yogurt.",
   },
   {
     id: "signature-clean-paneer-rice-bowl",
@@ -17,7 +22,12 @@ export const products = [
     price: 169,
     stock: 20,
     image: "/products/signature-clean-paneer-rice-bowl.jpeg",
-    description: "120g fresh malai paneer, extra virgin olive oil, Greek yogurt, Cartel herb blend, ghee-tossed basmati rice, garden salad, and Greek yogurt.",
+    calories: 590,
+    protein: 32,
+    carbs: 50,
+    fats: 26,
+    description:
+      "120g fresh malai paneer, extra virgin olive oil, Greek yogurt, Cartel herb blend, ghee-tossed basmati rice, garden salad, and Greek yogurt.",
   },
   {
     id: "plant-protein-power-salad",
@@ -27,7 +37,12 @@ export const products = [
     price: 139,
     stock: 20,
     image: "/products/plant-protein-power-salad.jpeg",
-    description: "Boiled chickpeas and black chana with cucumber, lettuce, tomato, cabbage, carrot, onion, herbs, Greek yogurt, olive oil, and mixed seeds.",
+    calories: 380,
+    protein: 22,
+    carbs: 42,
+    fats: 13,
+    description:
+      "Boiled chickpeas and black chana with cucumber, lettuce, tomato, cabbage, carrot, onion, herbs, Greek yogurt, olive oil, and mixed seeds.",
   },
   {
     id: "clean-paneer-protein-salad",
@@ -37,7 +52,12 @@ export const products = [
     price: 179,
     stock: 20,
     image: "/products/clean-paneer-protein-salad.jpeg",
-    description: "120g fresh malai paneer over crisp salad mix with Greek yogurt, extra virgin olive oil, and mixed seeds.",
+    calories: 470,
+    protein: 30,
+    carbs: 18,
+    fats: 29,
+    description:
+      "120g fresh malai paneer over crisp salad mix with Greek yogurt, extra virgin olive oil, and mixed seeds.",
   },
   {
     id: "golden-soya-power-salad",
@@ -47,7 +67,12 @@ export const products = [
     price: 149,
     stock: 20,
     image: "/products/golden-soya-power-salad.jpeg",
-    description: "125g protein-rich soya chunks sautéed with turmeric, garlic, and Cartel herb blend over fresh salad mix with Greek yogurt and seeds.",
+    calories: 410,
+    protein: 34,
+    carbs: 28,
+    fats: 17,
+    description:
+      "125g protein-rich soya chunks sautéed with turmeric, garlic, and Cartel herb blend over fresh salad mix with Greek yogurt and seeds.",
   },
   {
     id: "lean-grilled-chicken-salad",
@@ -57,7 +82,12 @@ export const products = [
     price: 169,
     stock: 20,
     image: "/products/lean-grilled-chicken-salad.jpeg",
-    description: "100g tender grilled chicken breast over fresh salad mix with Greek yogurt, extra virgin olive oil, and protein-rich mixed seeds.",
+    calories: 360,
+    protein: 36,
+    carbs: 14,
+    fats: 16,
+    description:
+      "100g tender grilled chicken breast over fresh salad mix with Greek yogurt, extra virgin olive oil, and protein-rich mixed seeds.",
   },
   {
     id: "addon-chicken",
@@ -67,6 +97,10 @@ export const products = [
     price: 59,
     stock: 20,
     image: "/products/addon-chicken.jpeg",
+    calories: 85,
+    protein: 15,
+    carbs: 0,
+    fats: 2,
     description: "Extra 50g grilled chicken add-on for more protein.",
   },
   {
@@ -77,6 +111,10 @@ export const products = [
     price: 69,
     stock: 20,
     image: "/products/addon-paneer.jpeg",
+    calories: 145,
+    protein: 9,
+    carbs: 2,
+    fats: 11,
     description: "Extra 50g fresh paneer add-on for more protein.",
   },
 ];

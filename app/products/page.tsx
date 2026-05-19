@@ -120,6 +120,8 @@ export default function ProductsPage() {
                   price={product.price}
                   image={product.image}
                   stock={product.stock}
+                  calories={product.calories}
+                  protein={product.protein}
                 />
               ))}
             </div>

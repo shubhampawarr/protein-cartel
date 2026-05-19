@@ -11,6 +11,8 @@ type ProductCardProps = {
   price: number;
   image: string;
   stock?: number;
+  calories?: number;
+  protein?: number;
 };
 
 const ProductCard: React.FC<ProductCardProps> = ({
@@ -19,6 +21,8 @@ const ProductCard: React.FC<ProductCardProps> = ({
   price,
   image,
   stock = 0,
+  calories,
+  protein,
 }) => {
   const { addToCart, cart, updateQuantity, removeFromCart } = useCart();
 
@@ -37,7 +41,7 @@ const ProductCard: React.FC<ProductCardProps> = ({
     <div className="group bg-[#0b0b0b] rounded-3xl overflow-hidden border border-white/10 hover:border-white/30 transition-all duration-300">
       <Link
         href={`/product/${id}`}
-        className="block relative w-full h-64 bg-white/5 overflow-hidden"
+        className="block relative w-full h-56 sm:h-64 bg-white/5 overflow-hidden"
       >
         <Image
           src={image}
@@ -71,6 +75,20 @@ const ProductCard: React.FC<ProductCardProps> = ({
           <p className="mt-2 text-xs uppercase tracking-[0.18em] text-white/35">
             Clean fuel · High protein
           </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.08em]">
+          {protein !== undefined && (
+            <span className="bg-white text-black px-3 py-1 rounded-full font-black">
+              {protein}g Protein
+            </span>
+          )}
+
+          {calories !== undefined && (
+            <span className="border border-white/15 px-3 py-1 rounded-full text-white/60">
+              {calories} kcal
+            </span>
+          )}
         </div>
 
         <div className="flex items-center justify-between border-t border-white/10 pt-4">
